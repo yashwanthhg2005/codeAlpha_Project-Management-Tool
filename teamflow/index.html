@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TeamFlow – Plan. Collaborate. Get Things Done.</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Javascript Logic -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Main App Wrapper -->
+  <div id="app-container">
+
+    <!-- 1. LANDING PAGE VIEW -->
+    <div id="view-landing" class="view-section">
+      <!-- Landing Header -->
+      <header class="landing-header">
+        <div class="landing-nav-container">
+          <div class="logo" onclick="location.reload()">
+            <div class="logo-icon"><i class="fa-solid fa-layer-group"></i></div>
+            <span>TeamFlow</span>
+          </div>
+          <nav class="landing-nav">
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#about">About</a>
+          </nav>
+          <div class="landing-auth-buttons">
+            <button class="btn btn-text" onclick="showAuthPage('login')">Log In</button>
+            <button class="btn btn-primary" onclick="showAuthPage('register')">Get Started</button>
+          </div>
+          <button class="mobile-nav-toggle" id="landing-mobile-toggle">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+        <!-- Mobile Nav Menu -->
+        <div class="landing-mobile-menu" id="landing-mobile-menu">
+          <a href="#features" onclick="toggleLandingMobileMenu()">Features</a>
+          <a href="#how-it-works" onclick="toggleLandingMobileMenu()">How It Works</a>
+          <a href="#about" onclick="toggleLandingMobileMenu()">About</a>
+          <div class="mobile-menu-divider"></div>
+          <button class="btn btn-text w-full" onclick="showAuthPage('login'); toggleLandingMobileMenu()">Log In</button>
+          <button class="btn btn-primary w-full" onclick="showAuthPage('register'); toggleLandingMobileMenu()">Get Started</button>
+        </div>
+      </header>
+
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="hero-container">
+          <div class="hero-content">
+            <h1 class="hero-title">Plan. Collaborate.<br><span class="text-gradient">Get Things Done.</span></h1>
+            <p class="hero-subtitle">TeamFlow helps teams organize projects, assign tasks, communicate, and track progress from one powerful workspace.</p>
+            <div class="hero-buttons">
+              <button class="btn btn-primary btn-lg" onclick="showAuthPage('register')">Get Started <i class="fa-solid fa-arrow-right"></i></button>
+              <button class="btn btn-secondary btn-lg" onclick="showAuthPage('login')">Login to Workspace</button>
+            </div>
+          </div>
+          <div class="hero-illustration">
+            <!-- Modern SVG Project Management Illustration -->
+            <svg viewBox="0 0 600 450" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-svg">
+              <!-- Background grid -->
+              <rect width="600" height="450" rx="24" fill="#0f172a" />
+              <circle cx="100" cy="80" r="150" fill="url(#hero-grad-1)" opacity="0.15" filter="blur(60px)"/>
+              <circle cx="500" cy="350" r="120" fill="url(#hero-grad-2)" opacity="0.15" filter="blur(50px)"/>
+              
+              <!-- Dashboard Window Frame -->
+              <rect x="40" y="40" width="520" height="370" rx="16" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+              <!-- Browser Header -->
+              <rect x="40" y="40" width="520" height="40" rx="16" fill="#0f172a"/>
+              <rect x="40" y="60" width="520" height="20" fill="#0f172a"/>
+              <circle cx="65" cy="60" r="6" fill="#ef4444"/>
+              <circle cx="85" cy="60" r="6" fill="#eab308"/>
+              <circle cx="105" cy="60" r="6" fill="#22c55e"/>
+              <!-- Address bar -->
+              <rect x="140" y="50" width="320" height="20" rx="10" fill="#1e293b"/>
+              
+              <!-- Sidebar mockup -->
+              <rect x="40" y="80" width="100" height="330" fill="#0f172a" opacity="0.5"/>
+              <rect x="50" y="100" width="80" height="12" rx="6" fill="#334155"/>
+              <rect x="50" y="130" width="60" height="8" rx="4" fill="#1e293b"/>
+              <rect x="50" y="150" width="70" height="8" rx="4" fill="#1e293b"/>
+              <rect x="50" y="170" width="50" height="8" rx="4" fill="#1e293b"/>
+              
+              <!-- Kanban Columns -->
+              <!-- Column 1 -->
+              <rect x="160" y="110" width="110" height="270" rx="8" fill="#0f172a" fill-opacity="0.3"/>
+              <rect x="170" y="120" width="60" height="10" rx="5" fill="#e2e8f0" opacity="0.8"/>
+              <!-- Card 1.1 -->
+              <rect x="165" y="145" width="100" height="60" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+              <rect x="175" y="155" width="80" height="6" rx="3" fill="#64748b"/>
+              <rect x="175" y="167" width="50" height="6" rx="3" fill="#475569"/>
+              <rect x="175" y="185" width="30" height="10" rx="5" fill="#f43f5e" fill-opacity="0.2"/>
+              <circle cx="245" cy="190" r="8" fill="#4f46e5"/>
+              
+              <!-- Card 1.2 -->
+              <rect x="165" y="215" width="100" height="70" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+              <rect x="175" y="225" width="80" height="6" rx="3" fill="#64748b"/>
+              <rect x="175" y="237" width="70" height="6" rx="3" fill="#475569"/>
+              <rect x="175" y="249" width="40" height="6" rx="3" fill="#475569"/>
+              <rect x="175" y="267" width="30" height="10" rx="5" fill="#eab308" fill-opacity="0.2"/>
+              <circle cx="245" cy="272" r="8" fill="#06b6d4"/>
+
+              <!-- Column 2 -->
+              <rect x="290" y="110" width="110" height="270" rx="8" fill="#0f172a" fill-opacity="0.3"/>
+              <rect x="300" y="120" width="70" height="10" rx="5" fill="#e2e8f0" opacity="0.8"/>
+              <!-- Card 2.1 (Active Drag-over representation) -->
+              <rect x="295" y="145" width="100" height="80" rx="6" fill="#1e293b" stroke="#4f46e5" stroke-width="1.5" filter="drop-shadow(0px 8px 16px rgba(79, 70, 229, 0.15))"/>
+              <rect x="305" y="155" width="80" height="6" rx="3" fill="#e2e8f0"/>
+              <rect x="305" y="167" width="60" height="6" rx="3" fill="#64748b"/>
+              <rect x="305" y="179" width="50" height="6" rx="3" fill="#475569"/>
+              <rect x="305" y="200" width="35" height="10" rx="5" fill="#3b82f6" fill-opacity="0.2"/>
+              <circle cx="375" cy="205" r="8" fill="#10b981"/>
+
+              <!-- Column 3 -->
+              <rect x="420" y="110" width="110" height="270" rx="8" fill="#0f172a" fill-opacity="0.3"/>
+              <rect x="430" y="120" width="50" height="10" rx="5" fill="#e2e8f0" opacity="0.8"/>
+              <!-- Card 3.1 -->
+              <rect x="425" y="145" width="100" height="55" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+              <rect x="435" y="155" width="80" height="6" rx="3" fill="#64748b"/>
+              <rect x="435" y="178" width="30" height="10" rx="5" fill="#10b981" fill-opacity="0.2"/>
+              <circle cx="505" cy="183" r="8" fill="#f59e0b"/>
+
+              <!-- Definitions for Gradients -->
+              <defs>
+                <linearGradient id="hero-grad-1" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#4f46e5" />
+                  <stop offset="100%" stop-color="#06b6d4" />
+                </linearGradient>
+                <linearGradient id="hero-grad-2" x1="400" y1="300" x2="600" y2="450" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ec4899" />
+                  <stop offset="100%" stop-color="#8b5cf6" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section id="features" class="features-section">
+        <div class="section-container">
+          <div class="section-header">
+            <span class="badge badge-indigo">FEATURES</span>
+            <h2 class="section-title">Everything you need to ship projects faster</h2>
+            <p class="section-subtitle">A cohesive set of tools crafted for teams who value efficiency, style, and productivity.</p>
+          </div>
+          <div class="features-grid">
+            <!-- Card 1: Create Projects -->
+            <div class="feature-card">
+              <div class="feature-icon bg-indigo"><i class="fa-solid fa-folder-plus"></i></div>
+              <h3>Create Projects</h3>
+              <p>Organize multiple workflows under dedicated workspace projects with clean summaries, progress tracking, and metadata.</p>
+            </div>
+            <!-- Card 2: Assign Tasks -->
+            <div class="feature-card">
+              <div class="feature-icon bg-cyan"><i class="fa-solid fa-list-check"></i></div>
+              <h3>Assign Tasks</h3>
+              <p>Break down milestones into simple task cards. Allocate assignees, specify detailed due dates, and update priorities instantly.</p>
+            </div>
+            <!-- Card 3: Team Collaboration -->
+            <div class="feature-card">
+              <div class="feature-icon bg-pink"><i class="fa-solid fa-users"></i></div>
+              <h3>Team Collaboration</h3>
+              <p>Bring designers, developers, and project leads together. Keep roles clear with simple member allocation and profiles.</p>
+            </div>
+            <!-- Card 4: Track Progress -->
+            <div class="feature-card">
+              <div class="feature-icon bg-orange"><i class="fa-solid fa-chart-line"></i></div>
+              <h3>Track Progress</h3>
+              <p>Visualize completion rates with dashboard stats, real-time percentage indicators, and clean progress trackers.</p>
+            </div>
+            <!-- Card 5: Comments & Chat -->
+            <div class="feature-card">
+              <div class="feature-icon bg-blue"><i class="fa-solid fa-comments"></i></div>
+              <h3>Comments & Communication</h3>
+              <p>Discuss details inside individual cards. Ask questions, post updates, and clear blocking points with relative timestamps.</p>
+            </div>
+            <!-- Card 6: Notifications -->
+            <div class="feature-card">
+              <div class="feature-icon bg-emerald"><i class="fa-solid fa-bell"></i></div>
+              <h3>Real-Time Notifications</h3>
+              <p>Get notified on task updates, comment activity, deadline warnings, and projects you are added to. Never miss a beat.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works Section -->
+      <section id="how-it-works" class="how-it-works-section">
+        <div class="section-container">
+          <div class="section-header">
+            <span class="badge badge-emerald">WORKFLOW</span>
+            <h2 class="section-title">Get started in minutes</h2>
+            <p class="section-subtitle">A streamlined workflow to align your team, delegate tasks, and deliver features smoothly.</p>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-number">01</div>
+              <h3>Create your project</h3>
+              <p>Set a project name, description, priority, and date limits to launch your initial canvas.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-number">02</div>
+              <h3>Add your team</h3>
+              <p>Invite core contributors with specific roles (Admin, PM, Developer, Designer, Member).</p>
+            </div>
+            <div class="step-card">
+              <div class="step-number">03</div>
+              <h3>Assign tasks</h3>
+              <p>Create tasks on the board, outline sub-tasks in checklists, and delegate them to team members.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-number">04</div>
+              <h3>Collaborate</h3>
+              <p>Drag and drop cards across columns, modify statuses, and share feedback inside threads.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-number">05</div>
+              <h3>Complete projects</h3>
+              <p>Watch your progress bar hit 100% as tasks transition to the Done column. Celebrate success!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section / About TeamFlow -->
+      <section id="about" class="about-section">
+        <div class="section-container">
+          <div class="about-grid">
+            <div class="about-content">
+              <span class="badge badge-pink">ABOUT US</span>
+              <h2>Designed for high-performing teams</h2>
+              <p>TeamFlow was built by engineers and design experts who believe collaboration tools should be both highly functional and beautiful. We combine the modular flexibility of Trello with the detailed structure of Asana, packaging it inside an interface that sets the benchmark for SaaS application aesthetics.</p>
+              <div class="about-stats">
+                <div class="about-stat-item">
+                  <strong>10x</strong>
+                  <span>Faster delivery</span>
+                </div>
+                <div class="about-stat-item">
+                  <strong>99%</strong>
+                  <span>User satisfaction</span>
+                </div>
+              </div>
+            </div>
+            <div class="about-image-mockup">
+              <!-- Visual CSS design box -->
+              <div class="glass-box">
+                <div class="glass-header">
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                </div>
+                <div class="glass-body">
+                  <div class="mock-item active">
+                    <i class="fa-solid fa-check"></i>
+                    <span>Implement glassmorphism styling</span>
+                  </div>
+                  <div class="mock-item">
+                    <i class="fa-solid fa-circle-notch fa-spin"></i>
+                    <span>Optimize mobile hamburger layout</span>
+                  </div>
+                  <div class="mock-item">
+                    <i class="fa-regular fa-circle"></i>
+                    <span>Complete documentation and test files</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA Section -->
+      <section class="cta-section">
+        <div class="cta-container">
+          <h2>Ready to organize your next project?</h2>
+          <p>Join thousands of users organizing code, marketing, and design tasks with TeamFlow today.</p>
+          <button class="btn btn-primary btn-lg btn-glow" onclick="showAuthPage('register')">Create Your Workspace</button>
+        </div>
+      </section>
+
+      <!-- Footer Section -->
+      <footer class="landing-footer">
+        <div class="footer-container">
+          <div class="footer-brand">
+            <div class="logo">
+              <div class="logo-icon"><i class="fa-solid fa-layer-group"></i></div>
+              <span>TeamFlow</span>
+            </div>
+            <p>Plan. Collaborate. Get Things Done. Modern project tracking built for product-led teams.</p>
+          </div>
+          <div class="footer-links">
+            <div class="link-group">
+              <h4>Product</h4>
+              <a href="#features">Features</a>
+              <a href="#how-it-works">How It Works</a>
+              <a href="#">Pricing (Free)</a>
+            </div>
+            <div class="link-group">
+              <h4>Company</h4>
+              <a href="#about">About</a>
+              <a href="https://github.com" target="_blank">GitHub</a>
+              <a href="#">Contact</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 TeamFlow. All rights reserved. Designed with ❤️ for developers.</p>
+        </div>
+      </footer>
+    </div>
+
+
+    <!-- 2. AUTHENTICATION PAGES VIEW (LOGIN & REGISTER) -->
+    <div id="view-auth" class="view-section hidden">
+      <div class="auth-wrapper">
+        <div class="auth-logo" onclick="showLandingPage()">
+          <div class="logo-icon"><i class="fa-solid fa-layer-group"></i></div>
+          <span>TeamFlow</span>
+        </div>
+
+        <!-- Login Card -->
+        <div id="login-card" class="auth-card">
+          <h2>Welcome back</h2>
+          <p class="auth-card-subtitle">Log in to your workspace dashboard to resume operations</p>
+          
+          <div id="login-error-container" class="alert alert-danger hidden">
+            <i class="fa-solid fa-triangle-exclamation"></i> <span class="error-msg">Invalid email or password.</span>
+          </div>
+
+          <form id="login-form" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label for="login-email">Email Address</label>
+              <div class="input-container">
+                <i class="fa-regular fa-envelope input-icon"></i>
+                <input type="email" id="login-email" required placeholder="name@company.com">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <div class="label-wrapper">
+                <label for="login-password">Password</label>
+                <a href="#" class="form-link" onclick="triggerForgotPassword(event)">Forgot password?</a>
+              </div>
+              <div class="input-container">
+                <i class="fa-solid fa-lock input-icon"></i>
+                <input type="password" id="login-password" required placeholder="••••••••">
+                <button type="button" class="password-toggle" onclick="togglePasswordVisibility('login-password')">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label class="checkbox-container">
+                <input type="checkbox" id="login-remember">
+                <span class="checkmark"></span>
+                Remember me
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-full">Log In</button>
+          </form>
+
+          <div class="auth-footer">
+            Don't have an account? <a href="#" onclick="switchAuthForm('register')">Create account</a>
+          </div>
+        </div>
+
+        <!-- Register Card -->
+        <div id="register-card" class="auth-card hidden">
+          <h2>Create your account</h2>
+          <p class="auth-card-subtitle">Start organizing tasks and collaborating with your team today</p>
+          
+          <div id="register-error-container" class="alert alert-danger hidden">
+            <i class="fa-solid fa-triangle-exclamation"></i> <span class="error-msg">Passwords do not match.</span>
+          </div>
+
+          <form id="register-form" onsubmit="handleRegister(event)">
+            <div class="form-group">
+              <label for="register-name">Full Name</label>
+              <div class="input-container">
+                <i class="fa-regular fa-user input-icon"></i>
+                <input type="text" id="register-name" required placeholder="Alex Johnson">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="register-email">Email Address</label>
+              <div class="input-container">
+                <i class="fa-regular fa-envelope input-icon"></i>
+                <input type="email" id="register-email" required placeholder="name@company.com">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="register-password">Password</label>
+              <div class="input-container">
+                <i class="fa-solid fa-lock input-icon"></i>
+                <input type="password" id="register-password" required placeholder="At least 6 characters">
+                <button type="button" class="password-toggle" onclick="togglePasswordVisibility('register-password')">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="register-confirm-password">Confirm Password</label>
+              <div class="input-container">
+                <i class="fa-solid fa-lock input-icon"></i>
+                <input type="password" id="register-confirm-password" required placeholder="Repeat password">
+                <button type="button" class="password-toggle" onclick="togglePasswordVisibility('register-confirm-password')">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-full">Create Account</button>
+          </form>
+
+          <div class="auth-footer">
+            Already have an account? <a href="#" onclick="switchAuthForm('login')">Log In</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- 3. MAIN WORKSPACE / APP LAYOUT (DASHBOARD AREA) -->
+    <div id="view-app" class="view-section hidden">
+      <div class="app-layout">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar" id="app-sidebar">
+          <div class="sidebar-header">
+            <div class="logo" onclick="switchAppView('dashboard')">
+              <div class="logo-icon"><i class="fa-solid fa-layer-group"></i></div>
+              <span>TeamFlow</span>
+            </div>
+            <button class="mobile-sidebar-close" id="mobile-sidebar-close">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <div class="sidebar-nav">
+            <button class="nav-item active" id="nav-dashboard" onclick="switchAppView('dashboard')">
+              <i class="fa-solid fa-chart-pie"></i>
+              <span>Dashboard</span>
+            </button>
+            <button class="nav-item" id="nav-projects" onclick="switchAppView('projects')">
+              <i class="fa-solid fa-folder-open"></i>
+              <span>My Projects</span>
+            </button>
+            <button class="nav-item" id="nav-tasks" onclick="switchAppView('tasks')">
+              <i class="fa-solid fa-list-check"></i>
+              <span>My Tasks</span>
+            </button>
+            <button class="nav-item" id="nav-calendar" onclick="switchAppView('calendar')">
+              <i class="fa-regular fa-calendar-days"></i>
+              <span>Calendar</span>
+            </button>
+            <button class="nav-item" id="nav-members" onclick="switchAppView('members')">
+              <i class="fa-solid fa-user-group"></i>
+              <span>Team Members</span>
+            </button>
+            <button class="nav-item" id="nav-settings" onclick="switchAppView('settings')">
+              <i class="fa-solid fa-sliders"></i>
+              <span>Settings</span>
+            </button>
+          </div>
+
+          <!-- Sidebar Footer User Profile -->
+          <div class="sidebar-footer">
+            <div class="sidebar-profile" onclick="switchAppView('settings')">
+              <div class="avatar" id="sidebar-user-avatar">AJ</div>
+              <div class="profile-info">
+                <h4 id="sidebar-user-name">Alex Johnson</h4>
+                <p id="sidebar-user-role">Project Manager</p>
+              </div>
+            </div>
+            <button class="btn-logout" title="Log Out" onclick="handleLogout()">
+              <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="app-main-content">
+          
+          <!-- Top Navbar -->
+          <header class="app-navbar">
+            <div class="navbar-left">
+              <button class="mobile-menu-trigger" id="mobile-menu-trigger">
+                <i class="fa-solid fa-bars"></i>
+              </button>
+              
+              <!-- Global Search -->
+              <div class="global-search-container">
+                <div class="search-input-wrapper">
+                  <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                  <input type="text" id="global-search-input" placeholder="Search projects, tasks, members..." oninput="handleGlobalSearch(this.value)">
+                  <button class="search-clear hidden" id="search-clear-btn" onclick="clearGlobalSearch()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <!-- Search Results Dropdown -->
+                <div id="search-results-dropdown" class="search-results-dropdown hidden">
+                  <!-- Dynamically populated categories -->
+                </div>
+              </div>
+            </div>
+
+            <div class="navbar-right">
+              <button class="btn btn-primary btn-sm btn-nav-create" onclick="openCreateProjectModal()">
+                <i class="fa-solid fa-plus"></i> <span class="hide-mobile">New Project</span>
+              </button>
+              
+              <!-- Notifications Bell -->
+              <div class="notification-bell-container">
+                <button class="navbar-action-btn" id="bell-btn" onclick="toggleNotificationsDropdown(event)">
+                  <i class="fa-regular fa-bell"></i>
+                  <span class="notification-badge hidden" id="bell-badge">0</span>
+                </button>
+                <!-- Notifications Dropdown -->
+                <div class="notifications-dropdown hidden" id="notifications-dropdown">
+                  <div class="noti-header">
+                    <h3>Notifications</h3>
+                    <button class="btn-text btn-xs" onclick="markAllNotificationsRead(event)">Mark all as read</button>
+                  </div>
+                  <div class="noti-list" id="notifications-list">
+                    <!-- Notifications populated dynamically -->
+                  </div>
+                </div>
+              </div>
+              
+              <!-- User Profile Trigger -->
+              <div class="user-menu-trigger" onclick="switchAppView('settings')">
+                <div class="avatar avatar-sm" id="navbar-user-avatar">AJ</div>
+                <div class="user-details hide-mobile">
+                  <span class="navbar-user-name" id="navbar-user-name">Alex Johnson</span>
+                  <i class="fa-solid fa-angle-down"></i>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <!-- Dynamic View Panels Wrapper -->
+          <div class="views-wrapper">
+
+            <!-- 3.1 DASHBOARD VIEW -->
+            <div id="view-dashboard" class="app-view">
+              <div class="view-header">
+                <div>
+                  <h1 class="view-title" id="welcome-text">Good morning, Alex 👋</h1>
+                  <p class="view-subtitle">Here's what's happening with your projects today.</p>
+                </div>
+              </div>
+
+              <!-- Stats Cards Grid -->
+              <div class="stats-grid">
+                <div class="stats-card">
+                  <div class="stats-icon-wrapper text-indigo">
+                    <i class="fa-solid fa-folder"></i>
+                  </div>
+                  <div class="stats-details">
+                    <span class="stats-label">Total Projects</span>
+                    <h2 class="stats-number" id="stat-total-projects">0</h2>
+                  </div>
+                </div>
+                <div class="stats-card">
+                  <div class="stats-icon-wrapper text-amber">
+                    <i class="fa-solid fa-list-check"></i>
+                  </div>
+                  <div class="stats-details">
+                    <span class="stats-label">Active Tasks</span>
+                    <h2 class="stats-number" id="stat-active-tasks">0</h2>
+                  </div>
+                </div>
+                <div class="stats-card">
+                  <div class="stats-icon-wrapper text-emerald">
+                    <i class="fa-solid fa-circle-check"></i>
+                  </div>
+                  <div class="stats-details">
+                    <span class="stats-label">Completed Tasks</span>
+                    <h2 class="stats-number" id="stat-completed-tasks">0</h2>
+                  </div>
+                </div>
+                <div class="stats-card">
+                  <div class="stats-icon-wrapper text-pink">
+                    <i class="fa-solid fa-users"></i>
+                  </div>
+                  <div class="stats-details">
+                    <span class="stats-label">Team Members</span>
+                    <h2 class="stats-number" id="stat-total-members">0</h2>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dashboard Split Layout -->
+              <div class="dashboard-split">
+                <!-- Recent Projects List -->
+                <div class="split-column recent-projects-section">
+                  <div class="section-title-row">
+                    <h3>Recent Projects</h3>
+                    <button class="btn btn-secondary btn-xs" onclick="switchAppView('projects')">View All</button>
+                  </div>
+                  <div class="projects-list-grid" id="dashboard-recent-projects">
+                    <!-- Rendered dynamically -->
+                  </div>
+                </div>
+
+                <!-- My Assigned Tasks List -->
+                <div class="split-column assigned-tasks-section">
+                  <div class="section-title-row">
+                    <h3>Assigned to Me</h3>
+                    <button class="btn btn-secondary btn-xs" onclick="switchAppView('tasks')">View All</button>
+                  </div>
+                  <div class="my-tasks-container" id="dashboard-my-tasks">
+                    <!-- Rendered dynamically -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3.2 MY PROJECTS VIEW -->
+            <div id="view-projects" class="app-view hidden">
+              <div class="view-header">
+                <div>
+                  <h1 class="view-title">My Projects</h1>
+                  <p class="view-subtitle">Manage, create, and browse your workspace team projects.</p>
+                </div>
+                <button class="btn btn-primary" onclick="openCreateProjectModal()">
+                  <i class="fa-solid fa-plus"></i> Create Project
+                </button>
+              </div>
+
+              <!-- Projects Grid container -->
+              <div class="projects-full-grid" id="projects-grid-container">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+
+            <!-- 3.3 MY TASKS VIEW -->
+            <div id="view-tasks" class="app-view hidden">
+              <div class="view-header">
+                <div>
+                  <h1 class="view-title">My Tasks</h1>
+                  <p class="view-subtitle">Personal space summarizing all tasks assigned to you across projects.</p>
+                </div>
+              </div>
+
+              <!-- Tasks List Filters -->
+              <div class="tasks-toolbar">
+                <div class="toolbar-search">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="text" id="my-tasks-search" placeholder="Filter assigned tasks..." oninput="renderMyTasksView()">
+                </div>
+                <div class="toolbar-filters">
+                  <select id="my-tasks-status-filter" onchange="renderMyTasksView()">
+                    <option value="all">All Statuses</option>
+                    <option value="todo">To Do</option>
+                    <option value="inprogress">In Progress</option>
+                    <option value="review">Review</option>
+                    <option value="done">Done</option>
+                  </select>
+                  <select id="my-tasks-priority-filter" onchange="renderMyTasksView()">
+                    <option value="all">All Priorities</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                    <option value="Urgent">Urgent</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Tasks table view -->
+              <div class="my-tasks-list-panel">
+                <div class="table-wrapper">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Task Name</th>
+                        <th>Project</th>
+                        <th>Priority</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="my-tasks-table-body">
+                      <!-- Rendered dynamically -->
+                    </tbody>
+                  </table>
+                </div>
+                <div id="my-tasks-empty-state" class="empty-state hidden">
+                  <div class="empty-icon"><i class="fa-solid fa-list-check"></i></div>
+                  <h3>No tasks assigned to you.</h3>
+                  <p>When tasks are allocated to you in projects, they'll show up here.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3.4 KANBAN BOARD VIEW -->
+            <div id="view-board" class="app-view hidden">
+              <div class="board-header">
+                <div class="board-title-area">
+                  <button class="back-to-projects-btn" onclick="switchAppView('projects')">
+                    <i class="fa-solid fa-arrow-left"></i> Projects
+                  </button>
+                  <div class="board-title-row">
+                    <h1 class="view-title" id="board-project-name">Project Board</h1>
+                    <span id="board-project-priority-badge" class="badge">High</span>
+                  </div>
+                  <p id="board-project-desc" class="board-description">Project description goes here.</p>
+                </div>
+                
+                <div class="board-meta-area">
+                  <!-- Team members avatars list -->
+                  <div class="board-members-list">
+                    <span class="board-meta-label">Team:</span>
+                    <div class="avatar-stack" id="board-member-avatars">
+                      <!-- Populated dynamically -->
+                    </div>
+                    <button class="add-board-member-btn" title="Manage board members" onclick="openProjectSettingsFromBoard()">
+                      <i class="fa-solid fa-user-plus"></i>
+                    </button>
+                  </div>
+                  
+                  <div class="board-progress-stats">
+                    <div class="progress-info">
+                      <span>Progress</span>
+                      <strong id="board-progress-text">0%</strong>
+                    </div>
+                    <div class="progress-bar-wrapper">
+                      <div class="progress-bar-fill" id="board-progress-bar" style="width: 0%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Board Controls & Filters -->
+              <div class="board-controls">
+                <div class="board-filters">
+                  <div class="board-search-input">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="board-card-search" placeholder="Search cards..." oninput="applyBoardFilters()">
+                  </div>
+                  
+                  <select id="board-filter-priority" onchange="applyBoardFilters()">
+                    <option value="all">All Priorities</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                    <option value="Urgent">Urgent</option>
+                  </select>
+
+                  <select id="board-filter-assignee" onchange="applyBoardFilters()">
+                    <!-- Populated dynamically -->
+                  </select>
+
+                  <select id="board-filter-duedate" onchange="applyBoardFilters()">
+                    <option value="all">All Dates</option>
+                    <option value="soon">Due Soon (7 Days)</option>
+                    <option value="overdue">Overdue</option>
+                    <option value="nodue">No Due Date</option>
+                  </select>
+
+                  <button class="btn btn-secondary btn-sm" onclick="resetBoardFilters()">
+                    <i class="fa-solid fa-rotate-left"></i> Reset
+                  </button>
+                </div>
+
+                <div class="board-actions">
+                  <button class="btn btn-primary btn-sm" onclick="openCreateTaskModal()">
+                    <i class="fa-solid fa-plus"></i> Add Task
+                  </button>
+                </div>
+              </div>
+
+              <!-- Kanban Columns -->
+              <div class="kanban-board-container">
+                
+                <!-- Column: To Do -->
+                <div class="kanban-column" id="col-todo" data-status="todo" ondragover="allowDrop(event)" ondrop="handleDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+                  <div class="column-header">
+                    <div class="column-title-row">
+                      <span class="column-dot bg-red"></span>
+                      <h3>To Do</h3>
+                      <span class="column-badge" id="badge-todo">0</span>
+                    </div>
+                  </div>
+                  <div class="column-cards-wrapper" id="cards-todo">
+                    <!-- Cards injected here -->
+                  </div>
+                </div>
+
+                <!-- Column: In Progress -->
+                <div class="kanban-column" id="col-inprogress" data-status="inprogress" ondragover="allowDrop(event)" ondrop="handleDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+                  <div class="column-header">
+                    <div class="column-title-row">
+                      <span class="column-dot bg-amber"></span>
+                      <h3>In Progress</h3>
+                      <span class="column-badge" id="badge-inprogress">0</span>
+                    </div>
+                  </div>
+                  <div class="column-cards-wrapper" id="cards-inprogress">
+                    <!-- Cards injected here -->
+                  </div>
+                </div>
+
+                <!-- Column: Review -->
+                <div class="kanban-column" id="col-review" data-status="review" ondragover="allowDrop(event)" ondrop="handleDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+                  <div class="column-header">
+                    <div class="column-title-row">
+                      <span class="column-dot bg-blue"></span>
+                      <h3>Review</h3>
+                      <span class="column-badge" id="badge-review">0</span>
+                    </div>
+                  </div>
+                  <div class="column-cards-wrapper" id="cards-review">
+                    <!-- Cards injected here -->
+                  </div>
+                </div>
+
+                <!-- Column: Done -->
+                <div class="kanban-column" id="col-done" data-status="done" ondragover="allowDrop(event)" ondrop="handleDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+                  <div class="column-header">
+                    <div class="column-title-row">
+                      <span class="column-dot bg-emerald"></span>
+                      <h3>Done</h3>
+                      <span class="column-badge" id="badge-done">0</span>
+                    </div>
+                  </div>
+                  <div class="column-cards-wrapper" id="cards-done">
+                    <!-- Cards injected here -->
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- 3.5 CALENDAR VIEW -->
+            <div id="view-calendar" class="app-view hidden">
+              <div class="view-header">
+                <div>
+                  <h1 class="view-title">Project Calendar</h1>
+                  <p class="view-subtitle">Interactive schedule tracing due dates for tasks and project milestones.</p>
+                </div>
+                <!-- View Switcher & Actions -->
+                <div class="calendar-controls">
+                  <div class="btn-group">
+                    <button class="btn btn-secondary btn-sm" onclick="navigateCalendar(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="btn btn-secondary btn-sm" onclick="setCalendarToday()">Today</button>
+                    <button class="btn btn-secondary btn-sm" onclick="navigateCalendar(1)"><i class="fa-solid fa-chevron-right"></i></button>
+                  </div>
+                  <span class="calendar-current-label" id="calendar-month-label">August 2026</span>
+                  <div class="btn-group">
+                    <button class="btn btn-secondary btn-sm active" id="btn-cal-month" onclick="switchCalendarLayout('month')">Month</button>
+                    <button class="btn btn-secondary btn-sm" id="btn-cal-week" onclick="switchCalendarLayout('week')">Week</button>
+                    <button class="btn btn-secondary btn-sm" id="btn-cal-list" onclick="switchCalendarLayout('list')">List</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Month View Layout Grid -->
+              <div class="calendar-month-grid-wrapper" id="calendar-month-wrapper">
+                <div class="calendar-week-days">
+                  <div>Sun</div>
+                  <div>Mon</div>
+                  <div>Tue</div>
+                  <div>Wed</div>
+                  <div>Thu</div>
+                  <div>Fri</div>
+                  <div>Sat</div>
+                </div>
+                <div class="calendar-days-grid" id="calendar-days-grid">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+
+              <!-- Week View Layout Grid -->
+              <div class="calendar-week-grid-wrapper hidden" id="calendar-week-wrapper">
+                <div class="calendar-week-header" id="calendar-week-header">
+                  <!-- Week headers with dates generated dynamically -->
+                </div>
+                <div class="calendar-week-body" id="calendar-week-body">
+                  <!-- Week items generated dynamically -->
+                </div>
+              </div>
+
+              <!-- List View Layout -->
+              <div class="calendar-list-wrapper hidden" id="calendar-list-wrapper">
+                <div class="calendar-list-events" id="calendar-list-events">
+                  <!-- Rendered dynamically -->
+                </div>
+                <div id="calendar-list-empty-state" class="empty-state hidden">
+                  <div class="empty-icon"><i class="fa-regular fa-calendar-days"></i></div>
+                  <h3>No events this month.</h3>
+                  <p>Tasks with due dates will appear here as schedules.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3.6 TEAM MEMBERS VIEW -->
+            <div id="view-members" class="app-view hidden">
+              <div class="view-header">
+                <div>
+                  <h1 class="view-title">Team Members</h1>
+                  <p class="view-subtitle">Coordinate with your team. Invite collaborators to workspaces.</p>
+                </div>
+                <button class="btn btn-primary" onclick="openInviteMemberModal()">
+                  <i class="fa-solid fa-user-plus"></i> Invite Member
+                </button>
+              </div>
+
+              <!-- Team members grid container -->
+              <div class="members-full-grid" id="members-grid-container">
+                <!-- Injected dynamically -->
+              </div>
+            </div>
+
+            <!-- 3.7 SETTINGS VIEW -->
+            <div id="view-settings" class="app-view hidden">
+              <div class="view-header">
+                <div>
+                  <h1 class="view-title">Settings</h1>
+                  <p class="view-subtitle">Personalize your user profile, appearances, notification alerts, and account.</p>
+                </div>
+              </div>
+
+              <div class="settings-layout">
+                <!-- Settings Tabs Sidebar -->
+                <div class="settings-sidebar">
+                  <button class="settings-tab-btn active" onclick="switchSettingsTab('profile', this)">
+                    <i class="fa-regular fa-user"></i> Profile
+                  </button>
+                  <button class="settings-tab-btn" onclick="switchSettingsTab('appearance', this)">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Appearance
+                  </button>
+                  <button class="settings-tab-btn" onclick="switchSettingsTab('notifications', this)">
+                    <i class="fa-regular fa-bell"></i> Notifications
+                  </button>
+                  <button class="settings-tab-btn" onclick="switchSettingsTab('account', this)">
+                    <i class="fa-solid fa-shield-halved"></i> Account
+                  </button>
+                </div>
+
+                <!-- Settings Content Panel -->
+                <div class="settings-content-panel">
+                  
+                  <!-- Tab: Profile Settings -->
+                  <div id="setting-profile-panel" class="settings-panel">
+                    <h3>Profile Information</h3>
+                    <p class="settings-panel-desc">Update your personal account credentials and display name.</p>
+                    
+                    <form id="settings-profile-form" onsubmit="saveProfileSettings(event)">
+                      <div class="profile-avatar-uploader">
+                        <div class="avatar avatar-xl" id="settings-profile-avatar-preview">AJ</div>
+                        <div class="avatar-uploader-details">
+                          <span class="uploader-title">Profile Picture</span>
+                          <span class="uploader-subtitle">System generated from initials. Color customization below.</span>
+                          <div class="avatar-color-selector">
+                            <span class="color-picker-label">Color theme:</span>
+                            <div class="color-options-row">
+                              <span class="color-opt bg-indigo" data-color="#4f46e5" onclick="selectAvatarColor('#4f46e5', this)"></span>
+                              <span class="color-opt bg-emerald" data-color="#10b981" onclick="selectAvatarColor('#10b981', this)"></span>
+                              <span class="color-opt bg-pink" data-color="#ec4899" onclick="selectAvatarColor('#ec4899', this)"></span>
+                              <span class="color-opt bg-orange" data-color="#f97316" onclick="selectAvatarColor('#f97316', this)"></span>
+                              <span class="color-opt bg-cyan" data-color="#06b6d4" onclick="selectAvatarColor('#06b6d4', this)"></span>
+                              <span class="color-opt bg-purple" data-color="#8b5cf6" onclick="selectAvatarColor('#8b5cf6', this)"></span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="form-grid">
+                        <div class="form-group">
+                          <label for="settings-fullname">Full Name</label>
+                          <input type="text" id="settings-fullname" required>
+                        </div>
+                        <div class="form-group">
+                          <label for="settings-email">Email Address</label>
+                          <input type="email" id="settings-email" required>
+                        </div>
+                        <div class="form-group">
+                          <label for="settings-role">Role Description</label>
+                          <select id="settings-role">
+                            <option value="Admin">Admin</option>
+                            <option value="Project Manager">Project Manager</option>
+                            <option value="Developer">Developer</option>
+                            <option value="Designer">Designer</option>
+                            <option value="Member">Member</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <button type="submit" class="btn btn-primary mt-4">Save Changes</button>
+                    </form>
+                  </div>
+
+                  <!-- Tab: Appearance (Dark/Light mode) -->
+                  <div id="setting-appearance-panel" class="settings-panel hidden">
+                    <h3>Appearance Settings</h3>
+                    <p class="settings-panel-desc">Customize UI color accents and switch between Dark/Light modes.</p>
+                    
+                    <div class="appearance-theme-cards">
+                      <div class="theme-card" id="theme-card-dark" onclick="setApplicationTheme('dark')">
+                        <div class="theme-mockup bg-slate-900">
+                          <div class="mockup-sidebar"></div>
+                          <div class="mockup-navbar"></div>
+                          <div class="mockup-cards">
+                            <span class="card-mock"></span>
+                            <span class="card-mock"></span>
+                          </div>
+                        </div>
+                        <div class="theme-info-row">
+                          <input type="radio" name="app-theme" id="radio-theme-dark">
+                          <label for="radio-theme-dark">Dark Mode</label>
+                        </div>
+                      </div>
+
+                      <div class="theme-card" id="theme-card-light" onclick="setApplicationTheme('light')">
+                        <div class="theme-mockup bg-white">
+                          <div class="mockup-sidebar bg-slate-100"></div>
+                          <div class="mockup-navbar bg-slate-50"></div>
+                          <div class="mockup-cards">
+                            <span class="card-mock bg-slate-100"></span>
+                            <span class="card-mock bg-slate-100"></span>
+                          </div>
+                        </div>
+                        <div class="theme-info-row">
+                          <input type="radio" name="app-theme" id="radio-theme-light">
+                          <label for="radio-theme-light">Light Mode</label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Tab: Notifications Preferences -->
+                  <div id="setting-notifications-panel" class="settings-panel hidden">
+                    <h3>Notification Preferences</h3>
+                    <p class="settings-panel-desc">Select what updates you want to trigger alerts for.</p>
+                    
+                    <form id="settings-notifications-form" onsubmit="saveNotificationPreferences(event)">
+                      <div class="settings-checkboxes-stack">
+                        <label class="toggle-checkbox-row">
+                          <div class="toggle-control">
+                            <input type="checkbox" id="pref-assign" checked>
+                            <span class="toggle-slider"></span>
+                          </div>
+                          <div class="toggle-details">
+                            <strong>Task assignments</strong>
+                            <p>Get notified immediately when a team member assigns a task to you.</p>
+                          </div>
+                        </label>
+                        
+                        <label class="toggle-checkbox-row">
+                          <div class="toggle-control">
+                            <input type="checkbox" id="pref-comment" checked>
+                            <span class="toggle-slider"></span>
+                          </div>
+                          <div class="toggle-details">
+                            <strong>Comments</strong>
+                            <p>Get notified when anyone posts comments inside your assigned tasks.</p>
+                          </div>
+                        </label>
+
+                        <label class="toggle-checkbox-row">
+                          <div class="toggle-control">
+                            <input type="checkbox" id="pref-project" checked>
+                            <span class="toggle-slider"></span>
+                          </div>
+                          <div class="toggle-details">
+                            <strong>Project updates</strong>
+                            <p>Get notified when projects you own or are member of undergo scope changes.</p>
+                          </div>
+                        </label>
+
+                        <label class="toggle-checkbox-row">
+                          <div class="toggle-control">
+                            <input type="checkbox" id="pref-duedate" checked>
+                            <span class="toggle-slider"></span>
+                          </div>
+                          <div class="toggle-details">
+                            <strong>Due date reminders</strong>
+                            <p>Receive critical warnings when your tasks are due within 24 hours.</p>
+                          </div>
+                        </label>
+                      </div>
+                      
+                      <button type="submit" class="btn btn-primary mt-4">Save Preferences</button>
+                    </form>
+                  </div>
+
+                  <!-- Tab: Account Controls -->
+                  <div id="setting-account-panel" class="settings-panel hidden">
+                    <h3>Account Security</h3>
+                    <p class="settings-panel-desc">Manage system changes, passwords, and storage options.</p>
+
+                    <!-- Change Password -->
+                    <form id="settings-password-form" onsubmit="savePasswordSettings(event)" class="form-border-box">
+                      <h4>Change Password</h4>
+                      <div class="form-grid">
+                        <div class="form-group">
+                          <label for="settings-old-pass">Current Password</label>
+                          <input type="password" id="settings-old-pass" required placeholder="••••••••">
+                        </div>
+                        <div class="form-group">
+                          <label for="settings-new-pass">New Password</label>
+                          <input type="password" id="settings-new-pass" required placeholder="Min 6 characters">
+                        </div>
+                      </div>
+                      <button type="submit" class="btn btn-secondary mt-2">Update Password</button>
+                    </form>
+
+                    <!-- Reset & Danger Zone -->
+                    <div class="danger-zone-box">
+                      <h4>Danger Zone</h4>
+                      <p>Performing these actions cannot be undone. Be careful.</p>
+                      
+                      <div class="danger-actions-row">
+                        <button class="btn btn-outline-danger" onclick="triggerResetDemoData()">
+                          <i class="fa-solid fa-rotate-left"></i> Reset System Data
+                        </button>
+                        <button class="btn btn-danger" onclick="triggerDeleteAccount()">
+                          <i class="fa-solid fa-trash-can"></i> Delete My Account
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </main>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- 4. MODALS OVERLAY WRAPPER -->
+  <div id="modal-overlay" class="modal-overlay hidden" onclick="handleOverlayClick(event)">
+    
+    <!-- Modal: Create / Edit Project -->
+    <div id="modal-project" class="modal-card hidden">
+      <div class="modal-header">
+        <h3 id="project-modal-title">Create New Project</h3>
+        <button class="modal-close" onclick="closeActiveModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="project-modal-form" onsubmit="handleProjectSubmit(event)">
+        <input type="hidden" id="project-modal-id">
+        
+        <div class="form-group">
+          <label for="project-name">Project Name</label>
+          <input type="text" id="project-name" required placeholder="e.g. Website Redesign">
+        </div>
+
+        <div class="form-group">
+          <label for="project-desc">Description</label>
+          <textarea id="project-desc" rows="3" required placeholder="Write a short summary of project targets..."></textarea>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="project-duedate">Due Date</label>
+            <input type="date" id="project-duedate" required>
+          </div>
+          <div class="form-group">
+            <label for="project-priority">Priority</label>
+            <select id="project-priority">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+              <option value="Urgent">Urgent</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Assign Project Members</label>
+          <div class="members-checklist-container" id="project-members-checklist">
+            <!-- Members checklist rendered dynamically -->
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeActiveModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="project-modal-submit-btn">Create Project</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Modal: Create / Edit Task -->
+    <div id="modal-task" class="modal-card hidden">
+      <div class="modal-header">
+        <h3 id="task-modal-title">Create Task</h3>
+        <button class="modal-close" onclick="closeActiveModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="task-modal-form" onsubmit="handleTaskSubmit(event)">
+        <input type="hidden" id="task-modal-id">
+        <input type="hidden" id="task-modal-project-id">
+        
+        <div class="form-group">
+          <label for="task-title">Task Title</label>
+          <input type="text" id="task-title" required placeholder="e.g. Design Login Layout">
+        </div>
+
+        <div class="form-group">
+          <label for="task-desc">Description</label>
+          <textarea id="task-desc" rows="3" placeholder="Provide details about the required deliverables..."></textarea>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="task-assignee">Assigned To</label>
+            <select id="task-assignee" required>
+              <!-- Options loaded dynamically -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="task-priority">Priority</label>
+            <select id="task-priority">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+              <option value="Urgent">Urgent</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="task-duedate">Due Date</label>
+            <input type="date" id="task-duedate" required>
+          </div>
+          <div class="form-group">
+            <label for="task-status">Status</label>
+            <select id="task-status">
+              <option value="todo">To Do</option>
+              <option value="inprogress">In Progress</option>
+              <option value="review">Review</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeActiveModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="task-modal-submit-btn">Create Task</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Modal: Invite Member -->
+    <div id="modal-invite" class="modal-card hidden">
+      <div class="modal-header">
+        <h3>Invite Team Member</h3>
+        <button class="modal-close" onclick="closeActiveModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="invite-modal-form" onsubmit="handleInviteSubmit(event)">
+        <div class="form-group">
+          <label for="invite-name">Full Name</label>
+          <input type="text" id="invite-name" required placeholder="Sarah Connor">
+        </div>
+
+        <div class="form-group">
+          <label for="invite-email">Email Address</label>
+          <input type="email" id="invite-email" required placeholder="sarah@company.com">
+        </div>
+
+        <div class="form-group">
+          <label for="invite-role">Role</label>
+          <select id="invite-role">
+            <option value="Admin">Admin</option>
+            <option value="Project Manager">Project Manager</option>
+            <option value="Developer" selected>Developer</option>
+            <option value="Designer">Designer</option>
+            <option value="Member">Member</option>
+          </select>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeActiveModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Send Invitation</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Modal: Task Details (Checklist, Comments) -->
+    <div id="modal-task-details" class="modal-card modal-lg hidden">
+      <div class="modal-header">
+        <div class="task-details-header-badges">
+          <span id="detail-task-project-badge" class="badge">Project Name</span>
+          <span id="detail-task-priority-badge" class="badge bg-red">High</span>
+          <span id="detail-task-status-badge" class="badge bg-indigo">To Do</span>
+        </div>
+        <div class="task-details-header-actions">
+          <button class="btn-icon" title="Edit Task" onclick="triggerEditTaskFromDetails()"><i class="fa-regular fa-pen-to-square"></i></button>
+          <button class="btn-icon text-red" title="Delete Task" onclick="triggerDeleteTaskFromDetails()"><i class="fa-regular fa-trash-can"></i></button>
+          <button class="modal-close" onclick="closeActiveModal()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      
+      <div class="task-details-layout">
+        <!-- Main Details Content -->
+        <div class="task-details-main">
+          <h2 id="detail-task-title" class="task-detail-title">Design User Auth Flow</h2>
+          <p id="detail-task-desc" class="task-detail-desc">Create details wireframe mockups...</p>
+
+          <!-- Checklist Module -->
+          <div class="checklist-section">
+            <div class="checklist-header-row">
+              <h4><i class="fa-regular fa-square-check"></i> Checklist</h4>
+              <span id="detail-checklist-progress-text">0%</span>
+            </div>
+            <div class="progress-bar-wrapper mb-3">
+              <div class="progress-bar-fill" id="detail-checklist-progress-bar" style="width: 0%"></div>
+            </div>
+            <!-- Checklist items -->
+            <div class="checklist-items-stack" id="detail-checklist-items">
+              <!-- Checkboxes listed dynamically -->
+            </div>
+            <!-- Add checklist item -->
+            <form id="checklist-add-form" onsubmit="handleAddChecklistItem(event)" class="checklist-add-row">
+              <input type="text" id="checklist-new-item-text" required placeholder="Add a checklist item...">
+              <button type="submit" class="btn btn-secondary btn-sm"><i class="fa-solid fa-plus"></i> Add</button>
+            </form>
+          </div>
+
+          <!-- Comments Module -->
+          <div class="comments-section">
+            <h4><i class="fa-regular fa-comments"></i> Discussion</h4>
+            <div id="detail-comments-empty-state" class="empty-state-sm hidden">
+              <p>No comments yet. Start the conversation.</p>
+            </div>
+            
+            <!-- Comments stream -->
+            <div class="comments-stream" id="detail-comments-stream">
+              <!-- Comments items rendered dynamically -->
+            </div>
+
+            <!-- Write comment box -->
+            <form id="comment-add-form" onsubmit="handleAddComment(event)" class="comment-input-row">
+              <div class="avatar avatar-sm" id="detail-comment-user-avatar">AJ</div>
+              <div class="comment-textarea-wrapper">
+                <textarea id="comment-new-text" required placeholder="Write a comment..." rows="2"></textarea>
+                <div class="comment-actions">
+                  <button type="submit" class="btn btn-primary btn-sm">Comment</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Sidebar Details Info -->
+        <aside class="task-details-sidebar">
+          <div class="detail-sidebar-item">
+            <span class="detail-sidebar-label">Assignee</span>
+            <div class="detail-sidebar-value" id="detail-task-assignee-row">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <div class="detail-sidebar-item">
+            <span class="detail-sidebar-label">Due Date</span>
+            <div class="detail-sidebar-value" id="detail-task-due-row">
+              <i class="fa-regular fa-calendar"></i> <span id="detail-task-due-text">Aug 15, 2026</span>
+            </div>
+          </div>
+
+          <div class="detail-sidebar-item">
+            <span class="detail-sidebar-label">Created Date</span>
+            <div class="detail-sidebar-value" id="detail-task-created-text">
+              Aug 08, 2026
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
